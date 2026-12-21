@@ -485,7 +485,6 @@ def run_one_eval(agent, eva_json, args, inverse: bool):
     sample_path_task = data["sample_path_task"]
 
     sum_voc = 0.0
-    num_voc = 0
     voc_dict_list = []
 
     for name, task in tqdm(list(zip(sample_path_list, sample_path_task)), desc=f"{eva_json} inv={inverse}"):
@@ -527,8 +526,7 @@ def run_one_eval(agent, eva_json, args, inverse: bool):
         except Exception as e:
             print(f"[ERROR] {name} skipped. err: {e}")
 
-        num_voc += 1
-
+    num_voc = len(voc_dict_list)
     avg_voc = sum_voc / num_voc if num_voc > 0 else 0.0
 
     if inverse:
